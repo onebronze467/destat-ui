@@ -14,7 +14,7 @@ import SurveyCard from "~/features/survey/components/survey-card";
 import { SURVEY_ABI, SURVEY_FACTORY, SURVEY_FACTORY_ABI } from "../constant";
 import { useEffect, useState } from "react";
 import { createPublicClient, getContract, http } from "viem";
-import { hardhat } from "viem/chains";
+import { hardhat, kairos } from "viem/chains";
 import type { Route } from "./+types/all-survey";
 import { supabase } from "~/postgres/supaclient";
 
@@ -50,7 +50,7 @@ export default function AllSurvey({ loaderData }: Route.ComponentProps) {
 
   const onChainLoader = async () => {
     const client = createPublicClient({
-      chain: hardhat,
+      chain: kairos,
       transport: http(),
     });
     const surveyFactoryContract = getContract({

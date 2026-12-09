@@ -17,11 +17,12 @@ import { hardhat } from "@wagmi/core/chains";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { WagmiProvider } from "wagmi";
+import { kairos } from "viem/chains";
 
 export const config = createConfig({
-  chains: [hardhat],
+  chains: [kairos],
   transports: {
-    [hardhat.id]: http(),
+    [kairos.id]: http(),
   },
 });
 

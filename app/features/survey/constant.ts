@@ -1,4 +1,4 @@
-export const SURVEY_FACTORY = "0x5FbDB2315678afecb367f032d93F642f64180aa3";
+export const SURVEY_FACTORY = "0xBD0bE5203eC014591358c610E0ecBfb1fC0170B3";
 export const SURVEY_FACTORY_ABI = [
   {
     inputs: [
