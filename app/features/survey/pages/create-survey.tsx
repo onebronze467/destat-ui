@@ -12,6 +12,9 @@ import {
 import { Input } from "~/components/ui/input";
 import type { Route } from "./+types/create-survey";
 import { useState, type FormEvent } from "react";
+import { useWriteContract } from "wagmi";
+import { SURVEY_FACTORY, SURVEY_FACTORY_ABI } from "../constant";
+import { parseEther } from "viem";
 
 // export const action = async ({ request }: Route.ActionArgs) => {
 //   const formData = await request.formData();
@@ -21,6 +24,7 @@ import { useState, type FormEvent } from "react";
 export default function CreateSurvey() {
   const [options, setOptions] = useState([1]);
   const [image, setImage] = useState("");
+  const { writeContract } = useWriteContract();
 
   const uploadFile = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
@@ -57,15 +61,34 @@ export default function CreateSurvey() {
   }
 
   const createSurvey = (e: React.FormEvent<HTMLFormElement>) => {
-    const questions: Question[] = [];
     const formData = new FormData(e.currentTarget);
     const questionsData = formData.getAll("q") as string[];
-    questionsData.map((q, i) => {
+    const questions = questionsData.map((q, i) => {
       const options = formData.getAll(i.toString()) as string[];
-      questions.push({
+      return {
         question: q,
         options,
-      });
+      } as const;
+    });
+
+    const title = formData.get("title") as string;
+    const description = formData.get("description") as string;
+    const targetNumber = formData.get("target") as string;
+    const poolSize = formData.get("pool") as string;
+
+    writeContract({
+      address: SURVEY_FACTORY,
+      abi: SURVEY_FACTORY_ABI,
+      functionName: "createSurvey",
+      args: [
+        {
+          title,
+          description,
+          targetNumber: BigInt(targetNumber),
+          questions,
+        },
+      ],
+      value: parseEther(poolSize),
     });
   };
 
@@ -87,6 +110,16 @@ export default function CreateSurvey() {
             <label className="flex flex-col mb-2">
               <h1 className="font-bold">Description</h1>
               <Input type="text" name="description" />
+            </label>
+
+            <label className="flex flex-col mb-2">
+              <h1 className="font-bold">Target Number</h1>
+              <Input type="number" name="target" />
+            </label>
+
+            <label className="flex flex-col mb-2">
+              <h1 className="font-bold">Reward Pool Size</h1>
+              <Input type="number" name="pool" placeholder="ex) 50 (ETH)" />
             </label>
 
             <h1 className="font-bold mb-2">Questions</h1>
