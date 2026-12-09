@@ -11,12 +11,12 @@ import {
 } from "~/components/ui/card";
 import { Input } from "~/components/ui/input";
 import type { Route } from "./+types/create-survey";
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 
-export const action = async ({ request }: Route.ActionArgs) => {
-  const formData = await request.formData();
-  console.log(formData);
-};
+// export const action = async ({ request }: Route.ActionArgs) => {
+//   const formData = await request.formData();
+//   console.log(formData);
+// };
 
 export default function CreateSurvey() {
   const [options, setOptions] = useState([1]);
@@ -51,6 +51,24 @@ export default function CreateSurvey() {
     setOptions(options.map((o, j) => (i == j ? o - 1 : o)));
   };
 
+  interface Question {
+    question: string;
+    options: string[];
+  }
+
+  const createSurvey = (e: React.FormEvent<HTMLFormElement>) => {
+    const questions: Question[] = [];
+    const formData = new FormData(e.currentTarget);
+    const questionsData = formData.getAll("q") as string[];
+    questionsData.map((q, i) => {
+      const options = formData.getAll(i.toString()) as string[];
+      questions.push({
+        question: q,
+        options,
+      });
+    });
+  };
+
   return (
     <div className="flex w-full">
       <Card className="w-full max-w-xl">
@@ -61,7 +79,7 @@ export default function CreateSurvey() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <Form method="post" encType="multipart/form-data">
+          <Form onSubmit={(e) => createSurvey(e)} encType="multipart/form-data">
             <label className="flex flex-col mb-2">
               <h1 className="font-bold">Title</h1>
               <Input type="text" name="title" />

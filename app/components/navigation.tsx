@@ -10,6 +10,7 @@ import {
 } from "~/components/ui/navigation-menu";
 import { Button } from "./ui/button";
 import { rabbykit } from "~/root";
+import WalletButton from "./wallet-button";
 
 export default function Navigation() {
   return (
@@ -25,7 +26,7 @@ export default function Navigation() {
                 asChild
                 className={navigationMenuTriggerStyle()}
               >
-                <Link to="/docs">Dashboard</Link>
+                <Link to="/">Dashboard</Link>
               </NavigationMenuLink>
             </NavigationMenuItem>
 
@@ -157,7 +158,7 @@ export default function Navigation() {
             </NavigationMenuItem>
           </NavigationMenuList>
         </NavigationMenu>
-        <Button onClick={() => rabbykit.open()}>Connect</Button>
+        <WalletButton />
       </div>
     </nav>
   );
