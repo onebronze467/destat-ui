@@ -1,0 +1,65 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "29ede2f3-1654-49c3-92cc-550e207dc810",
+  "prevIds": [
+    "8bc1afd3-c0be-42fc-85e7-575c598f4209"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "survey",
+        "target_number"
+      ],
+      "writes": [
+        "s|colprop|public.survey.target_number.type",
+        "s|colprop|public.survey.target_number.default"
+      ],
+      "reads": [
+        "n|tbl|public.survey",
+        "n|sch|public",
+        "n|col|public.survey.target_number"
+      ],
+      "sqlHash": "a810bd646419b9a4"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "survey",
+        "reward_amount"
+      ],
+      "writes": [
+        "s|colprop|public.survey.reward_amount.type",
+        "s|colprop|public.survey.reward_amount.default"
+      ],
+      "reads": [
+        "n|tbl|public.survey",
+        "n|sch|public",
+        "n|col|public.survey.reward_amount"
+      ],
+      "sqlHash": "a5573504bd79eb66"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"survey\",\"target_number\"]",
+      "set": {
+        "type": "integer"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"survey\",\"reward_amount\"]",
+      "set": {
+        "type": "double precision"
+      }
+    }
+  ]
+}

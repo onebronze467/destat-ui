@@ -1,0 +1,2 @@
+ALTER TABLE "survey" ALTER COLUMN "target_number" SET DATA TYPE integer USING "target_number"::integer;--> statement-breakpoint
+ALTER TABLE "survey" ALTER COLUMN "reward_amount" SET DATA TYPE double precision USING "reward_amount"::double precision;
