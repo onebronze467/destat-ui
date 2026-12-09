@@ -6,6 +6,7 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
 } from "~/components/ui/navigation-menu";
 import { Button } from "./ui/button";
 import { rabbykit } from "~/root";
@@ -20,22 +21,28 @@ export default function Navigation() {
         <NavigationMenu>
           <NavigationMenuList>
             <NavigationMenuItem>
-              <NavigationMenuLink>Dashboard</NavigationMenuLink>
+              <NavigationMenuLink
+                asChild
+                className={navigationMenuTriggerStyle()}
+              >
+                <Link to="/docs">Dashboard</Link>
+              </NavigationMenuLink>
             </NavigationMenuItem>
 
             <NavigationMenuItem>
               <NavigationMenuTrigger>Survey</NavigationMenuTrigger>
               <NavigationMenuContent>
                 <ul className="grid gap-2 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
-                  <li className="row-span-2">
+                  <li className="row-span-2 h-[150px]">
                     <NavigationMenuLink asChild>
                       <Link
-                        to="/"
+                        to="/survey"
                         className="from-muted/50 to-muted flex h-full w-full flex-col justify-center rounded-md bg-linear-to-b no-underline outline-hidden"
                       >
                         <div className="text-lg font-medium">Survey</div>
                         <p className="text-muted-foreground text-sm leading-tight">
-                          Survey
+                          Easily collect reliable and trustworth survey results
+                          from your participants
                         </p>
                       </Link>
                     </NavigationMenuLink>
@@ -47,7 +54,8 @@ export default function Navigation() {
                           All Surveys
                         </div>
                         <p className="text-muted-foreground line-clamp-2 text-sm leading-snug">
-                          List all surveys
+                          Explore all existing ones and join the sruvey to get
+                          the reward.
                         </p>
                       </Link>
                     </NavigationMenuLink>
@@ -59,7 +67,8 @@ export default function Navigation() {
                           Create Surveys
                         </div>
                         <p className="text-muted-foreground line-clamp-2 text-sm leading-snug">
-                          Create surveys
+                          Distriute rewards as you wish to obtain reliable
+                          results.
                         </p>
                       </Link>
                     </NavigationMenuLink>
@@ -72,7 +81,7 @@ export default function Navigation() {
               <NavigationMenuTrigger>Archive</NavigationMenuTrigger>
               <NavigationMenuContent>
                 <ul className="grid gap-2 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
-                  <li className="row-span-2">
+                  <li className="row-span-2 h-[150px]">
                     <NavigationMenuLink asChild>
                       <Link
                         to="/"
@@ -80,7 +89,7 @@ export default function Navigation() {
                       >
                         <div className="text-lg font-medium">Archive</div>
                         <p className="text-muted-foreground text-sm leading-tight">
-                          Archive
+                          Access finished or past surveys for reference.
                         </p>
                       </Link>
                     </NavigationMenuLink>
@@ -92,7 +101,7 @@ export default function Navigation() {
                           Finished surveys
                         </div>
                         <p className="text-muted-foreground line-clamp-2 text-sm leading-snug">
-                          Finished surveys
+                          Browse the top trending surveys from previous periods.
                         </p>
                       </Link>
                     </NavigationMenuLink>
@@ -105,7 +114,7 @@ export default function Navigation() {
               <NavigationMenuTrigger>Profile</NavigationMenuTrigger>
               <NavigationMenuContent>
                 <ul className="grid gap-2 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
-                  <li className="row-span-2">
+                  <li className="row-span-2 h-[150px]">
                     <NavigationMenuLink asChild>
                       <Link
                         to="/"
@@ -113,7 +122,8 @@ export default function Navigation() {
                       >
                         <div className="text-lg font-medium">Profile</div>
                         <p className="text-muted-foreground text-sm leading-tight">
-                          Profile
+                          Manage your surveys, track responses, and update your
+                          information.
                         </p>
                       </Link>
                     </NavigationMenuLink>
@@ -125,7 +135,7 @@ export default function Navigation() {
                           My Surveys
                         </div>
                         <p className="text-muted-foreground line-clamp-2 text-sm leading-snug">
-                          My Surveys
+                          Browse the surveys you have published.
                         </p>
                       </Link>
                     </NavigationMenuLink>
@@ -137,7 +147,7 @@ export default function Navigation() {
                           My responses
                         </div>
                         <p className="text-muted-foreground line-clamp-2 text-sm leading-snug">
-                          My responses
+                          Browse the responses you have published.
                         </p>
                       </Link>
                     </NavigationMenuLink>
