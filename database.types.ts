@@ -36,10 +36,55 @@ export type Database = {
             foreignKeyName: "answer_survey_id_survey_id_fkey"
             columns: ["survey_id"]
             isOneToOne: false
+            referencedRelation: "all_survey_overview"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "answer_survey_id_survey_id_fkey"
+            columns: ["survey_id"]
+            isOneToOne: false
             referencedRelation: "survey"
             referencedColumns: ["id"]
           },
         ]
+      }
+      daily_live_survey: {
+        Row: {
+          count: number | null
+          created_at: string | null
+          id: number
+        }
+        ComputedFields: never
+        Insert: {
+          count?: number | null
+          created_at?: string | null
+          id?: number
+        }
+        Update: {
+          count?: number | null
+          created_at?: string | null
+          id?: number
+        }
+        Relationships: []
+      }
+      daily_visitor: {
+        Row: {
+          count: number | null
+          day_start: string
+          id: number
+        }
+        ComputedFields: never
+        Insert: {
+          count?: number | null
+          day_start: string
+          id?: number
+        }
+        Update: {
+          count?: number | null
+          day_start?: string
+          id?: number
+        }
+        Relationships: []
       }
       survey: {
         Row: {
@@ -83,10 +128,21 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      all_survey_overview: {
+        Row: {
+          count: number | null
+          description: string | null
+          id: string | null
+          image: string | null
+          title: string | null
+          view: number | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
     }
     Functions: {
-      [_ in never]: never
+      increment_daily_visitor: { Args: { day: string }; Returns: undefined }
     }
     Enums: {
       [_ in never]: never

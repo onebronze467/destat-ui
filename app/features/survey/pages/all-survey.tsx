@@ -15,6 +15,8 @@ import { SURVEY_ABI, SURVEY_FACTORY, SURVEY_FACTORY_ABI } from "../constant";
 import { useEffect, useState } from "react";
 import { createPublicClient, getContract, http } from "viem";
 import { hardhat } from "viem/chains";
+import type { Route } from "./+types/all-survey";
+import { supabase } from "~/postgres/supaclient";
 
 interface SurveyMeta {
   title: string;
@@ -25,8 +27,26 @@ interface SurveyMeta {
   address: string;
 }
 
-export default function AllSurvey() {
-  const [surveys, setSurveys] = useState<SurveyMeta[]>([]);
+export const loader = async ({ request }: Route.LoaderArgs) => {
+  const { data, error } = await supabase.from("survey").select("*");
+  if (!error) {
+    return data.map((s) => {
+      return {
+        title: s.title!,
+        description: s.description!,
+        view: s.view,
+        count: s.count!,
+        image: s.image,
+        address: s.id!,
+      };
+    });
+  } else {
+    return [];
+  }
+};
+
+export default function AllSurvey({ loaderData }: Route.ComponentProps) {
+  const [surveys, setSurveys] = useState<SurveyMeta[]>(loaderData);
 
   const onChainLoader = async () => {
     const client = createPublicClient({
@@ -66,33 +86,14 @@ export default function AllSurvey() {
     return surveyMetadata;
   };
 
-  const offChainLoader = async (): Promise<SurveyMeta[]> => {
-    return [
-      {
-        title: "New Survey",
-        description: "override test",
-        count: 10,
-        view: 1600,
-        image: "https://avatars.githubusercontent.com/u/18018028?v=",
-        address: "",
-      },
-    ];
-  };
-
-  useEffect(() => {
-    const onChainData = async () => {
-      const timout = await new Promise((resolve) => setTimeout(resolve, 5000));
-      const onChainSurveys = await onChainLoader();
-      setSurveys(onChainSurveys);
-    };
-    onChainData();
-
-    const offChainData = async () => {
-      const offChainSurveys = await offChainLoader();
-      setSurveys(offChainSurveys);
-    };
-    offChainData();
-  }, []);
+  // useEffect(() => {
+  //   const onChainData = async () => {
+  //     const onChainSurveys = await onChainLoader();
+  //     await new Promise((resolve) => setTimeout(resolve, 3000));
+  //     setSurveys(onChainSurveys);
+  //   };
+  //   onChainData();
+  // }, []);
 
   return (
     <div className="grid grid-cols-4 gap-4">
@@ -104,9 +105,9 @@ export default function AllSurvey() {
         <SurveyCard
           title={survey.title}
           description={survey.description}
-          view={1600}
+          view={survey.view!}
           count={survey.count}
-          image={"https://avatars.githubusercontent.com/u/18018028?v="}
+          image={survey.image!}
           address={survey.address}
         />
       ))}
